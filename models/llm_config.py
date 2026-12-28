@@ -16,12 +16,18 @@ def get_llm():
     api_key = os.getenv("GROQ_API_KEY")
     model_name = os.getenv("GROQ_MODEL")
 
-    # If not available, read Streamlit Cloud Secrets
-    if not api_key:
-        api_key = st.secrets.get("GROQ_API_KEY")
+    # Read Streamlit Cloud Secrets if local values are unavailable
+    try:
+        cloud_secrets = st.secrets
 
-    if not model_name:
-        model_name = st.secrets.get("GROQ_MODEL")
+        if not api_key:
+            api_key = cloud_secrets.get("GROQ_API_KEY")
+
+        if not model_name:
+            model_name = cloud_secrets.get("GROQ_MODEL")
+
+    except Exception:
+        pass
 
     # Validate configuration
     if not api_key:
@@ -40,7 +46,10 @@ def get_llm():
     llm = ChatGroq(
         model=model_name,
         temperature=0.3,
+        max_tokens=8192,
+        reasoning_effort="low",
         api_key=api_key
     )
 
     return llm
+
