@@ -143,15 +143,78 @@ st.markdown("""
     border-radius: 13px;
 }
 
-/* Sidebar */
+/* ==========================================
+   SIDEBAR VISIBILITY FIX
+   ========================================== */
 
 [data-testid="stSidebar"] {
-    background: #ede9fe;
+    background: #ede9fe !important;
 }
 
+/* Make sidebar text dark and readable */
+
 [data-testid="stSidebar"] h1,
-[data-testid="stSidebar"] h2 {
-    color: #4c1d95;
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] h4,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #292044 !important;
+}
+
+/* Navigation radio labels */
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    background: transparent !important;
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: #292044 !important;
+    font-weight: 600 !important;
+}
+
+/* Navigation text */
+
+[data-testid="stSidebar"] [role="radiogroup"] label p,
+[data-testid="stSidebar"] [role="radiogroup"] label span {
+    color: #292044 !important;
+    font-weight: 600 !important;
+}
+
+/* Navigation hover effect */
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: #dcd2ff !important;
+    color: #6d28d9 !important;
+}
+
+/* Sidebar headings */
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #4c1d95 !important;
+    font-weight: 700;
+}
+
+/* Sidebar caption */
+
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #51436f !important;
+}
+
+/* Sidebar information messages */
+
+[data-testid="stSidebar"] [data-testid="stAlert"] p {
+    color: #292044 !important;
+}
+
+/* Sidebar divider */
+
+[data-testid="stSidebar"] hr {
+    border-color: #c4b5fd !important;
 }
 
 /* Footer */
@@ -957,4 +1020,3 @@ st.markdown("""
     Built with Python, LangChain, Groq and Streamlit.
 </div>
 """, unsafe_allow_html=True)
-
