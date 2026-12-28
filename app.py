@@ -25,157 +25,377 @@ st.set_page_config(
 
 
 # ==========================================
-# CUSTOM CSS
+# CUSTOM CSS - COMPLETE VISIBILITY FIX
 # ==========================================
 
 st.markdown("""
 <style>
 
+/* ==========================================
+   GLOBAL THEME
+   ========================================== */
+
+:root {
+    --primary-color: #6D28D9;
+    --heading-color: #3B176F;
+    --text-color: #263248;
+    --background-color: #F5F3FF;
+    --card-color: #FFFFFF;
+}
+
 .stApp {
-    background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+    background: linear-gradient(
+        135deg,
+        #F5F3FF 0%,
+        #EEF2FF 55%,
+        #F8FAFF 100%
+    ) !important;
+}
+
+/* Main application area */
+
+[data-testid="stAppViewContainer"] {
+    background: transparent !important;
 }
 
 [data-testid="stHeader"] {
-    background: transparent;
+    background: transparent !important;
 }
 
 .main .block-container {
     padding-top: 2rem;
-    padding-bottom: 3rem;
+    padding-bottom: 2rem;
     max-width: 1200px;
 }
 
-/* Main heading */
+/* ==========================================
+   GLOBAL TEXT VISIBILITY
+   ========================================== */
+
+/* Normal text */
+
+[data-testid="stAppViewContainer"] p,
+[data-testid="stAppViewContainer"] li,
+[data-testid="stAppViewContainer"] label,
+[data-testid="stAppViewContainer"] span {
+    color: #263248 !important;
+}
+
+/* All headings */
+
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3,
+[data-testid="stAppViewContainer"] h4,
+[data-testid="stAppViewContainer"] h5 {
+    color: #3B176F !important;
+    font-weight: 700 !important;
+}
+
+/* Markdown content */
+
+[data-testid="stMarkdownContainer"] {
+    color: #263248 !important;
+}
+
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li {
+    color: #263248 !important;
+}
+
+/* Captions */
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p {
+    color: #526078 !important;
+}
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
 
 .hero {
-    background: linear-gradient(120deg, #6d28d9, #2563eb);
+    background: linear-gradient(
+        120deg,
+        #5B21B6,
+        #4338CA
+    );
     padding: 35px;
     border-radius: 22px;
-    color: white;
     margin-bottom: 25px;
     box-shadow: 0 8px 25px rgba(79, 70, 229, 0.18);
 }
 
 .hero h1 {
-    color: white;
+    color: #FFFFFF !important;
     font-size: 34px;
     margin-bottom: 10px;
 }
 
 .hero p {
-    color: #ede9fe;
+    color: #F5F3FF !important;
     font-size: 16px;
 }
 
-/* Section headings */
+/* ==========================================
+   SECTION HEADINGS
+   ========================================== */
 
 .section-title {
-    color: #4c1d95;
+    color: #4C1D95 !important;
     font-size: 23px;
     font-weight: 700;
     margin-top: 20px;
 }
 
-/* Information cards */
+/* ==========================================
+   INFORMATION CARDS
+   ========================================== */
 
 .info-card {
-    background: white;
+    background: #FFFFFF !important;
     padding: 22px;
     border-radius: 16px;
-    border: 1px solid #e9d5ff;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    border: 1px solid #DDD6FE;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
     margin-bottom: 15px;
     min-height: 145px;
 }
 
 .info-card h3 {
-    color: #6d28d9;
+    color: #6D28D9 !important;
     font-size: 19px;
 }
 
 .info-card p {
-    color: #475569;
+    color: #475569 !important;
     font-size: 14px;
+    line-height: 1.6;
 }
 
-/* Metrics */
+/* ==========================================
+   METRICS
+   ========================================== */
 
 [data-testid="stMetric"] {
-    background: white;
+    background: #FFFFFF !important;
     padding: 18px;
     border-radius: 15px;
-    border: 1px solid #ddd6fe;
+    border: 1px solid #DDD6FE;
 }
 
-/* Buttons */
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] p {
+    color: #526078 !important;
+}
+
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] div {
+    color: #4C1D95 !important;
+}
+
+[data-testid="stMetricDelta"] {
+    color: #166534 !important;
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
 
 .stButton > button,
 .stFormSubmitButton > button {
-    background: linear-gradient(100deg, #7c3aed, #2563eb);
-    color: white;
-    border: none;
+    background: linear-gradient(
+        100deg,
+        #7C3AED,
+        #4F46E5
+    ) !important;
+
+    color: #FFFFFF !important;
+    border: none !important;
     border-radius: 12px;
     padding: 12px 20px;
     font-weight: 600;
     transition: 0.3s;
 }
 
+.stButton > button p,
+.stFormSubmitButton > button p {
+    color: #FFFFFF !important;
+}
+
 .stButton > button:hover,
 .stFormSubmitButton > button:hover {
-    background: linear-gradient(100deg, #5b21b6, #1d4ed8);
-    color: white;
+    background: linear-gradient(
+        100deg,
+        #5B21B6,
+        #3730A3
+    ) !important;
+
+    color: #FFFFFF !important;
     transform: translateY(-2px);
 }
 
-/* Input fields */
+/* ==========================================
+   INPUT FIELDS
+   ========================================== */
 
 .stTextInput input,
 .stTextArea textarea,
-.stSelectbox div[data-baseweb="select"] {
-    border-radius: 10px;
+.stNumberInput input {
+    background: #FFFFFF !important;
+    color: #263248 !important;
+    border: 1px solid #C4B5FD !important;
+    border-radius: 10px !important;
 }
 
-/* Expanders */
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder,
+.stNumberInput input::placeholder {
+    color: #788399 !important;
+    opacity: 1 !important;
+}
+
+/* Input labels */
+
+.stTextInput label,
+.stTextArea label,
+.stNumberInput label,
+.stSelectbox label,
+.stRadio label,
+.stCheckbox label {
+    color: #334155 !important;
+}
+
+/* Select box */
+
+.stSelectbox div[data-baseweb="select"] {
+    background: #FFFFFF !important;
+    border-radius: 10px !important;
+}
+
+.stSelectbox div[data-baseweb="select"] * {
+    color: #263248 !important;
+}
+
+/* Dropdown menu */
+
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+[data-baseweb="list"] {
+    background: #FFFFFF !important;
+}
+
+[data-baseweb="menu"] *,
+[data-baseweb="list"] * {
+    color: #263248 !important;
+}
+
+/* ==========================================
+   FORMS
+   ========================================== */
+
+[data-testid="stForm"] {
+    background: #FFFFFF !important;
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid #DDD6FE;
+}
+
+/* ==========================================
+   EXPANDERS
+   ========================================== */
 
 [data-testid="stExpander"] {
-    background: white;
-    border: 1px solid #ddd6fe;
+    background: #FFFFFF !important;
+    border: 1px solid #DDD6FE !important;
+    border-radius: 13px;
+}
+
+[data-testid="stExpander"] summary {
+    color: #4C1D95 !important;
+    font-weight: 600;
+}
+
+[data-testid="stExpander"] summary span {
+    color: #4C1D95 !important;
+}
+
+/* ==========================================
+   CONTAINERS
+   ========================================== */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #FFFFFF !important;
+    border-color: #DDD6FE !important;
     border-radius: 13px;
 }
 
 /* ==========================================
-   SIDEBAR VISIBILITY FIX
+   ALERTS AND MESSAGES
+   ========================================== */
+
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span {
+    color: #263248 !important;
+}
+
+/* ==========================================
+   PROGRESS BAR
+   ========================================== */
+
+[data-testid="stProgressBar"] > div {
+    background: #DDD6FE !important;
+}
+
+[data-testid="stProgressBar"] > div > div {
+    background: #7C3AED !important;
+}
+
+/* ==========================================
+   SIDEBAR - VISIBILITY FIX
    ========================================== */
 
 [data-testid="stSidebar"] {
-    background: #ede9fe !important;
+    background: #EDE9FE !important;
+    border-right: 1px solid #DDD6FE;
 }
 
-/* Make sidebar text dark and readable */
+/* Sidebar headings */
 
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2,
 [data-testid="stSidebar"] h3,
-[data-testid="stSidebar"] h4,
+[data-testid="stSidebar"] h4 {
+    color: #3B176F !important;
+}
+
+/* Sidebar normal text */
+
 [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] span,
 [data-testid="stSidebar"] label,
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
     color: #292044 !important;
 }
 
-/* Navigation radio labels */
+/* Sidebar caption */
+
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #51436F !important;
+}
+
+/* Sidebar navigation */
 
 [data-testid="stSidebar"] [role="radiogroup"] label {
     background: transparent !important;
     border-radius: 10px;
     padding: 8px 10px;
-    color: #292044 !important;
-    font-weight: 600 !important;
 }
-
-/* Navigation text */
 
 [data-testid="stSidebar"] [role="radiogroup"] label p,
 [data-testid="stSidebar"] [role="radiogroup"] label span {
@@ -183,47 +403,72 @@ st.markdown("""
     font-weight: 600 !important;
 }
 
-/* Navigation hover effect */
+/* Sidebar hover */
 
 [data-testid="stSidebar"] [role="radiogroup"] label:hover {
-    background: #dcd2ff !important;
-    color: #6d28d9 !important;
+    background: #DCD2FF !important;
 }
 
-/* Sidebar headings */
+/* Sidebar radio selection */
 
-[data-testid="stSidebar"] h1,
-[data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3 {
-    color: #4c1d95 !important;
-    font-weight: 700;
-}
-
-/* Sidebar caption */
-
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
-    color: #51436f !important;
-}
-
-/* Sidebar information messages */
-
-[data-testid="stSidebar"] [data-testid="stAlert"] p {
-    color: #292044 !important;
+[data-testid="stSidebar"] [role="radiogroup"] label:has(
+    input:checked
+) {
+    background: #D8CCFF !important;
 }
 
 /* Sidebar divider */
 
 [data-testid="stSidebar"] hr {
-    border-color: #c4b5fd !important;
+    border-color: #C4B5FD !important;
 }
 
-/* Footer */
+/* ==========================================
+   CHECKBOXES
+   ========================================== */
+
+.stCheckbox label p {
+    color: #334155 !important;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
 
 .footer {
+    background: #EDE9FE;
+    border: 1px solid #DDD6FE;
+    border-radius: 14px;
     text-align: center;
-    color: #64748b;
-    padding: 25px;
+    color: #475569 !important;
+    padding: 20px;
+    margin-top: 25px;
     font-size: 13px;
+}
+
+.footer p {
+    color: #475569 !important;
+    margin: 5px;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 22px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .info-card {
+        min-height: auto;
+    }
+
 }
 
 </style>
@@ -282,7 +527,6 @@ with st.sidebar:
 
     if st.session_state.results:
         st.success("Report generated")
-
     else:
         st.info("Complete your business profile to begin.")
 
@@ -635,8 +879,6 @@ elif page == "Business Profile":
                         100,
                         text="Your report is ready!"
                     )
-
-                # Clear sample mode after successful generation
 
                 st.session_state.sample_data = False
 
@@ -1010,13 +1252,16 @@ elif page in [
 # FOOTER
 # ==========================================
 
-st.markdown("""
-<div class="footer">
-    💜 Digital Business Advisor |
-    AI-Powered Small Business Digital Transformation
+st.divider()
 
-    <br><br>
+st.markdown(
+    """
+    <div class="footer">
+        <p>💜 Digital Business Advisor</p>
+        <p>AI-Powered Small Business Digital Transformation</p>
+        <p>Built with Python, LangChain, Groq and Streamlit.</p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
-    Built with Python, LangChain, Groq and Streamlit.
-</div>
-""", unsafe_allow_html=True)
