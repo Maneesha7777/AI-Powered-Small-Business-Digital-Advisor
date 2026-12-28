@@ -2,6 +2,7 @@
 from pydantic import BaseModel, Field
 from typing import List, Literal
 
+
 # ==========================================
 # BUSINESS ANALYSIS
 # ==========================================
@@ -27,6 +28,7 @@ class BusinessAnalysis(BaseModel):
     recommended_actions: List[str] = Field(
         description="Practical and affordable digital improvement suggestions"
     )
+
 
 # ==========================================
 # INDIVIDUAL RECOMMENDATION
@@ -70,6 +72,7 @@ class Recommendation(BaseModel):
         description="Explain what needs to be configured or verified. Write 'Not required' if no additional checks are needed."
     )
 
+
 # ==========================================
 # RECOMMENDATION REPORT
 # ==========================================
@@ -84,6 +87,7 @@ class RecommendationReport(BaseModel):
         description="Potential benefits of implementing these recommendations"
     )
 
+
 # ==========================================
 # ROADMAP TASK
 # ==========================================
@@ -91,15 +95,11 @@ class RecommendationReport(BaseModel):
 class RoadmapTask(BaseModel):
 
     task_description: str = Field(
-        description="A practical task to complete in this roadmap phase"
+        description="A short, practical and actionable implementation task"
     )
 
     source_recommendation: str = Field(
-        description=(
-            "The exact recommendation_title from the original "
-            "recommendation report that this task supports. "
-            "Do not introduce unrelated recommendations."
-        )
+        description="Exact recommendation_title from the original recommendation report"
     )
 
     implementation_status: Literal[
@@ -107,16 +107,17 @@ class RoadmapTask(BaseModel):
         "Requires configuration",
         "Requires verification"
     ] = Field(
-        description="Whether the task can start directly, needs setup, or requires checking first"
+        description="Implementation readiness of the task"
     )
 
     verification_required: bool = Field(
-        description="True if the task needs verification before adoption"
+        description="True if external verification is required; otherwise False"
     )
 
     verification_note: str = Field(
-        description="Explain required setup or verification. Use 'Not required' if neither is needed."
+        description="Brief setup or verification details, or Not required"
     )
+
 
 # ==========================================
 # ROADMAP PHASE
@@ -124,21 +125,26 @@ class RoadmapTask(BaseModel):
 
 class RoadmapPhase(BaseModel):
 
-    phase_name: str = Field(
+    phase_name: Literal[
+        "Phase 1: Immediate Priorities",
+        "Phase 2: Next Improvements",
+        "Phase 3: Future Improvements"
+    ] = Field(
         description="Name of the roadmap phase"
     )
 
     objectives: List[str] = Field(
-        description="Main objectives of this phase"
+        description="Two or three concise objectives for this phase"
     )
 
     tasks: List[RoadmapTask] = Field(
-        description="List of roadmap tasks, each linked to an original recommendation and containing an implementation status"
+        description="Two or three practical tasks linked to original recommendations"
     )
 
     expected_outcomes: List[str] = Field(
-        description="Potential outcomes after completing this phase"
+        description="Two or three realistic potential outcomes"
     )
+
 
 # ==========================================
 # COMPLETE DIGITAL ROADMAP
@@ -147,9 +153,11 @@ class RoadmapPhase(BaseModel):
 class DigitalRoadmap(BaseModel):
 
     roadmap_summary: str = Field(
-        description="Brief overview of the digital transformation roadmap"
+        description="A concise overview of the digital transformation roadmap"
     )
 
     phases: List[RoadmapPhase] = Field(
-        description="Ordered list of transformation phases"
+        min_length=3,
+        max_length=3,
+        description="Exactly three ordered transformation phases"
     )
